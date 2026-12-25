@@ -17,6 +17,8 @@ import {
 } from '@/components/ui/sheet'
 import { useUiStore } from '@/store/ui'
 import { cn } from '@/lib/utils'
+import { PwaPrompts } from './pwa-prompts'
+import { PwaStatusBadge } from './pwa-status-badge'
 import { SidebarContent } from './sidebar-nav'
 
 export function AppShell() {
@@ -126,8 +128,10 @@ export function AppShell() {
             </span>
           </nav>
 
+          <PwaStatusBadge />
+
           <div
-            className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-muted-foreground"
+            className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs text-muted-foreground md:flex"
             title="All business data stays in this browser profile. There is no cloud sync."
           >
             <Database
@@ -148,6 +152,8 @@ export function AppShell() {
           </div>
         </main>
       </div>
+
+      <PwaPrompts />
     </div>
   )
 }

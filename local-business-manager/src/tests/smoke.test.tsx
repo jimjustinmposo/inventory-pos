@@ -1,10 +1,21 @@
-import { describe, expect, it, beforeEach } from 'vitest'
+import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import App from '@/App'
 import { navItems } from '@/app/navigation'
 import { useUiStore } from '@/store/ui'
+
+vi.mock('@/pwa/use-pwa-registration', () => ({
+  usePwaRegistration: () => ({
+    offlineReady: false,
+    offlineJustReady: false,
+    needRefresh: false,
+    dismissOfflineReady: () => {},
+    dismissNeedRefresh: () => {},
+    applyUpdate: async () => {},
+  }),
+}))
 
 function renderApp(initialPath = '/') {
   return render(

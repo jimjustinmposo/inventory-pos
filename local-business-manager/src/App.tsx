@@ -9,22 +9,25 @@ import { PosPage } from '@/features/pos/pos-page'
 import { ReportsPage } from '@/features/reports/reports-page'
 import { SalesPage } from '@/features/sales/sales-page'
 import { SettingsPage } from '@/features/settings/settings-page'
+import { PwaProvider } from '@/pwa/pwa-provider'
 
 function App() {
   return (
-    <Routes>
-      <Route element={<AppShell />}>
-        <Route index element={<DashboardPage />} />
-        <Route path="pos" element={<PosPage />} />
-        <Route path="sales" element={<SalesPage />} />
-        <Route path="inventory" element={<InventoryPage />} />
-        <Route path="expenses" element={<ExpensesPage />} />
-        <Route path="employees" element={<EmployeesPage />} />
-        <Route path="reports" element={<ReportsPage />} />
-        <Route path="settings" element={<SettingsPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+    <PwaProvider>
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="pos" element={<PosPage />} />
+          <Route path="sales" element={<SalesPage />} />
+          <Route path="inventory" element={<InventoryPage />} />
+          <Route path="expenses" element={<ExpensesPage />} />
+          <Route path="employees" element={<EmployeesPage />} />
+          <Route path="reports" element={<ReportsPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </PwaProvider>
   )
 }
 
