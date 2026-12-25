@@ -44,16 +44,16 @@ Build a fast, offline-first, installable web application (PWA) for a single work
 
 ## Verification contract
 
-- Ralph `verify.command`: `["pnpm", "run", "verify"]`, `cwd: "local-business-manager"`.
+- From the repo root, `pnpm run verify` delegates to `pnpm --dir local-business-manager run verify`.
 - `local-business-manager/package.json` must define `"verify"` running typecheck + production build + unit tests, e.g. `"verify": "tsc --noEmit && vite build && vitest run"`.
 - Add Playwright E2E for checkout, refunds, backup/restore, and offline/PWA flows where the phase requires them.
 - Never weaken or delete tests to make verification pass.
-- Iteration limit: `maxAttempts: 30`; `verifyTimeoutMinutes: 20`.
+- Iteration limit: `ralph --max-iterations 30` (loop runs one phase at a time; `<promise>COMPLETE</promise>` signals the current phase is done).
 
 ## Persistent progress tracking
 
 - Update `local-business-manager/docs/phase-log.md` after every phase with: date, phase, changes, tests run, results, follow-ups.
-- Ralph protocol files live in `.ralph-rlm/plans/default/`: `CURRENT_STATE.md`, `PREVIOUS_STATE.md`, `AGENT_CONTEXT_FOR_NEXT_RALPH.md`, `NOTES_AND_LEARNINGS.md`, `SUPERVISOR_LOG.md`, `CONVERSATION.md`.
+- Ralph Wiggum loop runtime state lives in `.ralph/` (git-ignored): `ralph-loop.state.json`, `ralph-history.json`, `ralph-context.md`, and `ralph-tasks.md` when using `--tasks`.
 - After each completed phase, create a git checkpoint commit: `git add -A && git commit -m "checkpoint: Phase N — <short summary>"`.
 
 ## Milestones
@@ -143,6 +143,8 @@ Record decisions in `local-business-manager/docs/requirements.md` and `NOTES_AND
 
 ## Model and tooling notes
 
-- Planning and coding model: DeepSeek V4.1 Flash 1214 (`opencode/deepseek-v4.1-flash-free`) configured in `.opencode/ralph-provider.json`.
+- Loop runner: `@th0rgal/ralph-wiggum` (`ralph` CLI, requires Bun) driving OpenCode. Example:
+  `ralph --prompt-file docs/RALPH_PROMPT.md --max-iterations 30 --model opencode/deepseek-v4.1-flash-free`
+- Model: DeepSeek V4.1 Flash 1214 (`opencode/deepseek-v4.1-flash-free`), also set as the default model in `opencode.json`.
 - Use `modern-web-guidance` skill, Context7, `google-developer-knowledge` MCP, and `chrome-devtools` MCP as described in `AGENTS.md`.
 - Use fictional test data only; never real customer/employee salary data.

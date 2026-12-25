@@ -20,7 +20,5 @@ test-results/
 Thumbs.db
 *.log
 
-# Ralph / OpenCode runtime markers
-.opencode/loop_attempt.json
-.opencode/swarm/
-.ralph-rlm/plans/*/.state/
+# Ralph Wiggum loop runtime state
+.ralph/
