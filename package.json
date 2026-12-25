@@ -6,5 +6,8 @@
   "type": "module",
   "scripts": {
     "verify": "pnpm --dir local-business-manager run verify"
+  },
+  "devDependencies": {
+    "dexie": "^4.4.7"
   }
 }
