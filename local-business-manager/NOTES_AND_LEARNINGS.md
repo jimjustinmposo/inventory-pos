@@ -12,6 +12,10 @@
 - Verification script: `"verify": "tsc --noEmit && vite build && vitest run"` using a single root `tsconfig.json` that covers `src`, `vite.config.ts`, and `vitest.setup.ts` so `tsc --noEmit` checks app and test code.
 - Vitest configured in `vite.config.ts` with `jsdom` + `vitest.setup.ts` importing `@testing-library/jest-dom/vitest`.
 - No business features or IndexedDB code yet; Phase 3 will add Dexie + `fake-indexeddb` for isolated integration test DBs.
+- Phase 1: Tailwind v4 via `@tailwindcss/vite` + `@import "tailwindcss"` in `src/index.css`; shadcn/ui CLI generated `radix-nova` style with `cn` package and unified `radix-ui`. React Router 8 is imported from `react-router` (`react-router-dom` re-export removed in v8).
+- TypeScript 7 removed `baseUrl`; `paths: { "@/*": ["./src/*"] }` in the single root `tsconfig.json` works with the Vite alias (resolved via `fileURLToPath(new URL('./src', import.meta.url))`).
+- jsdom lacks `hasPointerCapture`/`setPointerCapture`/`releasePointerCapture`/`scrollIntoView`; polyfilled in `vitest.setup.ts` for Radix primitives. RTL cleanup and `localStorage.clear()` run in `afterEach`.
+- Glass utility classes (`.glass-sidebar`, `.glass-header`, `.glass-card`, `.brand-mark`) are intentionally unlayered in `index.css` so they override default utility backgrounds on shadcn primitives; blur is limited to sidebar/header. Geist variable font is bundled locally via `@fontsource-variable/geist` (no runtime CDN).
 
 ## Risks to watch in later phases
 
