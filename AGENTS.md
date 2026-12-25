@@ -67,6 +67,7 @@
 
 - Ralph Wiggum is a CLI-only loop; there is no OpenCode plugin or supervisor provider. It repeatedly runs OpenCode (`opencode run`) with the same prompt until the completion promise appears or `--max-iterations` is reached.
 - Requirements: Bun (`~/.bun/bin/bun.exe` on PATH) and the `opencode` CLI. Verify with `ralph --version`.
+- Windows quirk: `RALPH_OPENCODE_BINARY` must point at the real `opencode.exe` (e.g. `%APPDATA%\npm\node_modules\@opencode\cli\bin\opencode.exe`), not the `.cmd`/`.ps1` npm shim. Bun refuses to pass multi-line prompts through `cmd.exe`, so spawning the shim fails with `ERR_INVALID_ARG_VALUE`. This variable is set in the user environment.
 - Run a loop from the repo root with the prompt file:
   `ralph --prompt-file docs/RALPH_PROMPT.md --max-iterations 30 --model opencode/deepseek-v4.1-flash-free`
 - The completion signal is `<promise>COMPLETE</promise>`. Emit it ONLY when the current phase's acceptance criteria are met and `pnpm run verify` passes (or, for the final phase, the full release checklist passes). Do not emit it on a failed attempt — leave the repo in a state the next iteration can continue from.
