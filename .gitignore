@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+dev-dist/
+coverage/
+playwright-report/
+test-results/
+.vite/
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Ralph / OpenCode runtime markers
+.opencode/loop_attempt.json
+.opencode/swarm/
+.ralph-rlm/plans/*/.state/

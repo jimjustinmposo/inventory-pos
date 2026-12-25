@@ -1,0 +1,20 @@
+{
+  "name": "pos-inventory-salary-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workspace tooling for the Local Business Manager PWA (app lives in local-business-manager/)",
+  "type": "module",
+  "scripts": {
+    "verify": "pnpm --dir local-business-manager run verify",
+    "ralph:doctor": "opencode-ralph-rlm doctor --worktree .",
+    "ralph:serve": "node scripts/ralph-serve.mjs"
+  },
+  "devDependencies": {
+    "@doeixd/opencode-ralph-rlm": "0.4.3"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "msgpackr-extract"
+    ]
+  }
+}
